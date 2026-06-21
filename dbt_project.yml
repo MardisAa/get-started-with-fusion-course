@@ -1,6 +1,6 @@
-name: jaffle_shop_17
+name: movie_streaming_proj
 
-profile: jaffle_shop_17
+profile: default
 
 seed-paths: ["seeds"]
 model-paths: ["models"]
@@ -9,15 +9,9 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
-seeds:
-  # Builds seeds into '<your_schema_name>_raw'
-  jaffle_shop_17:
-    +schema: raw
-
 models:
-  jaffle_shop_17:
-    # Materialize staging models as views, and marts as tables
+  movie_streaming_proj:
     staging:
       +materialized: view
-    marts:
-      +materialized: table
+    intermediate:
+      +materialized: view
